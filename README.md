@@ -75,8 +75,8 @@ No third-party dependencies are used.
 ## 5. Build and Run Instructions
 
 1. Clone or download the project.
-2. Open `FinovaBank.xcodeproj` in Xcode.
-3. Select the FinovaBank application scheme.
+2. Open `FinTechEasy.xcodeproj` in Xcode.
+3. Select the FinTechEasy application scheme.
 4. Choose an iOS Simulator or a supported physical device.
 5. Build and run using `Cmd + R`.
 
