@@ -1,0 +1,21 @@
+//
+//  FintechEasyApp.swift
+//  FintechEasy
+//
+//  Created by Sanjay Mandal on 21/12/26.
+//
+
+import SwiftUI
+import CoreData
+
+@main
+struct FintechEasyApp: App {
+    let persistenceController = PersistenceController.shared
+
+    var body: some Scene {
+        WindowGroup {
+            Splash()
+                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+        }
+    }
+}
