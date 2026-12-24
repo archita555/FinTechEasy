@@ -2,7 +2,7 @@
 //  Persistence.swift
 //  FintechEasy
 //
-//  Created by Sanjay Mandal on 21/12/26.
+//  Created by SArchita Fouzdar on 21/12/26.
 //
 
 import CoreData

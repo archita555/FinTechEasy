@@ -2,7 +2,7 @@
 //  FintechEasyUITests.swift
 //  FintechEasyUITests
 //
-//  Created by Sanjay Mandal on 21/12/26.
+//  Created by Archita Fouzdar on 21/12/26.
 //
 
 import XCTest
