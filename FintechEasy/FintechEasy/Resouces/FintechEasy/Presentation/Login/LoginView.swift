@@ -9,104 +9,66 @@ import SwiftUI
 
 
 
-struct Login: View {
 
-    @State private var username = ""
-    @State private var password = ""
-    @State private var errorMessage = ""
+struct LoginView: View {
 
-    @State private var navigateToHome = false
-    
-    private let loginValidator = LoginValidator()
-    
-    @EnvironmentObject private var session: SessionStore
+    @StateObject private var viewModel: LoginViewModel
+
+    init(viewModel: LoginViewModel) {
+        _viewModel = StateObject(wrappedValue: viewModel)
+    }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 24) {
+        VStack(spacing: 22) {
 
-                // Logo
-                Image(systemName: "building.columns.fill")
-                    .font(.system(size: 48))
-                    .foregroundColor(.blue)
+            Image(systemName: "building.columns.fill")
+                .font(.system(size: 50))
+                .foregroundStyle(.primary)
 
-                Text("FinTechEasy")
-                    .font(.title2.bold())
-                    .tracking(3)
+            Text("FinTechEasy")
+                .font(.largeTitle.bold())
 
-                VStack(alignment: .leading, spacing: 16) {
+            TextField("Username", text: $viewModel.username)
+                .textContentType(.username)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("usernameField")
 
-                    Text("Welcome Back")
-                        .font(.largeTitle.bold())
+            SecureField("Password", text: $viewModel.password)
+                .textContentType(.password)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("passwordField")
 
-                    Text("Login to access your account")
-                        .foregroundColor(.secondary)
+            if let error = viewModel.errorMessage {
+                Text(error)
+                    .foregroundStyle(.red)
+                    .accessibilityIdentifier("loginError")
+            }
 
-                    // Username
-                    TextField("Username", text: $username)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .padding()
-                        .background(Color.gray.opacity(0.1))
-                        .cornerRadius(10)
-
-                    // Password
-                    SecureField("Password", text: $password)
-                        .textInputAutocapitalization(.never)
-                        .padding()
-                        .background(Color.gray.opacity(0.1))
-                        .cornerRadius(10)
-
-                    // Error message
-                    if !errorMessage.isEmpty {
-                        Text(errorMessage)
-                            .font(.footnote)
-                            .foregroundColor(.red)
-                           // .accessibilityLiveRegion(.polite)
-                    }
-
-                    // Login Button
-                    Button(action: login) {
-                        Text("Login")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.blue)
-                            .cornerRadius(12)
-                    }
-                    .accessibilityHint(
-                        "Validates your mock login credentials"
-                    )
+            Button {
+                Task {
+                    await viewModel.login()
                 }
-                .padding(.horizontal, 25)
-
-                Spacer()
+            } label: {
+                if viewModel.isLoading {
+                    ProgressView()
+                        .tint(.white)
+                } else {
+                    Text("Login")
+                }
             }
-            .padding(.top, 60)
-            .navigationDestination(isPresented: $navigateToHome) {
-                BottomTabView()
-                    .navigationBarBackButtonHidden(true)
-            }
+            .frame(maxWidth: .infinity)
+            .padding()
+            .foregroundStyle(.white)
+            .background(Color.primary.opacity(0.85))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .disabled(viewModel.isLoading)
+            .accessibilityIdentifier("loginButton")
+
+            
         }
-    }
-
-    // MARK: - Mock Authentication
-
-    private func login() {
-        
-        switch loginValidator.validate(
-            username: username,
-            password: password
-        ) {
-        case .success:
-            errorMessage = ""
-            password = ""
-          //  navigateToHome = true
-            session.login()
-
-        case .failure(let error):
-            errorMessage = error.localizedDescription
-        }
+        .padding(25)
     }
 }
+

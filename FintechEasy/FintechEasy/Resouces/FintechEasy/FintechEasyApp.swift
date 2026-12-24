@@ -14,8 +14,11 @@ struct FintechEasyApp: App {
 
     var body: some Scene {
         WindowGroup {
+           // AppRootView()
+            
             Splash()
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+             
         }
     }
 }

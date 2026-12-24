@@ -13,7 +13,7 @@ final class LoginUseCaseTests: XCTestCase {
 
     func testValidCredentialsReturnSession() async throws {
         let repository = await MockAuthenticationRepository()
-        let useCase = LoginUseCase(repository: repository)
+        let useCase = await LoginUseCase(repository: repository)
 
         let session = try await useCase.execute(
             username: "testuser",
@@ -26,7 +26,7 @@ final class LoginUseCaseTests: XCTestCase {
 
     func testInvalidCredentialsThrowError() async {
         let repository = await MockAuthenticationRepository()
-        let useCase = LoginUseCase(repository: repository)
+        let useCase = await LoginUseCase(repository: repository)
 
         do {
             _ = try await useCase.execute(

@@ -29,6 +29,33 @@
 		79952B7D30D99D1F00D98020 /* FintechEasyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FintechEasyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		79CABF0F30DD988500FA5FA5 /* Exceptions for "Resouces" folder in "FintechEasy" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				FintechEasy/Tests/DomainTests/FinTechEasyDomainTests.swift,
+				FintechEasy/Tests/DomainTests/HomeViewModelTests.swift,
+				FintechEasy/Tests/UITests/UITests/FinTechEasyUITests.swift,
+			);
+			target = 79952B6030D99D1A00D98020 /* FintechEasy */;
+		};
+		79CABF1130DD988900FA5FA5 /* Exceptions for "Resouces" folder in "FintechEasyUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				FintechEasy/Tests/UITests/UITests/FinTechEasyUITests.swift,
+			);
+			target = 79952B7C30D99D1F00D98020 /* FintechEasyUITests */;
+		};
+		79CABF1230DD9A2000FA5FA5 /* Exceptions for "Resouces" folder in "FintechEasyTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				FintechEasy/Tests/DomainTests/FinTechEasyDomainTests.swift,
+				FintechEasy/Tests/DomainTests/HomeViewModelTests.swift,
+			);
+			target = 79952B7230D99D1F00D98020 /* FintechEasyTests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		79952B7630D99D1F00D98020 /* FintechEasyTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -42,6 +69,11 @@
 		};
 		79952B9030D99D3000D98020 /* Resouces */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				79CABF0F30DD988500FA5FA5 /* Exceptions for "Resouces" folder in "FintechEasy" target */,
+				79CABF1230DD9A2000FA5FA5 /* Exceptions for "Resouces" folder in "FintechEasyTests" target */,
+				79CABF1130DD988900FA5FA5 /* Exceptions for "Resouces" folder in "FintechEasyUITests" target */,
+			);
 			path = Resouces;
 			sourceTree = "<group>";
 		};
